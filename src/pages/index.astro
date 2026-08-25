@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/url';
+import { questionCounts } from '../data/questions';
+
+const tracks = (await getCollection('tracks')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const durable = (await getCollection('durable')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="UCSD Design → Work"
+  description="An independent guide for UCSD design students: what the job market actually asks for, how your curriculum maps onto it, and where AI fits."
+>
+  <section class="hero wrap">
+    <h1>Your degree, read against the job market.</h1>
+    <p class="lede">
+      You are learning a lot of design. Very little of your coursework tells you which
+      parts of it employers pay for, which parts you will have to go get yourself, or
+      what to do about AI. This site is one working design technologist&rsquo;s attempt
+      to answer that, starting from
+      {questionCounts.total} questions UCSD design students actually asked me.
+    </p>
+    <p class="hero-cta">
+      <a class="button" href={href('/tracks')}>Start with a career track</a>
+      <a href={href('/answers')}>or find your question</a>
+    </p>
+  </section>
+
+  <section class="wrap">
+    <h2>Three tracks</h2>
+    <p>
+      Pick the one closest to where you think you are headed. Each covers what the job
+      actually requires, where a design degree leaves you short, and the free way to
+      close the gap.
+    </p>
+    <ul class="card-grid">
+      {
+        tracks.map((track) => (
+          <li>
+            <a class="card" href={href(`/tracks/${track.id}`)}>
+              <h3>{track.data.title}</h3>
+              <p>{track.data.oneLiner}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>Things that stay true</h2>
+    <p>
+      Advice with no expiry date — judgment, portfolios, hiring, and where the line sits
+      between your work and the tool&rsquo;s.
+    </p>
+    <ul class="card-grid">
+      {
+        durable.map((entry) => (
+          <li>
+            <a class="card" href={href(`/durable/${entry.id}`)}>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.summary}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>How this site is organized</h2>
+    <div class="tiers">
+      <div class="tier">
+        <p class="eyebrow">Durable</p>
+        <p>
+          Pages with no date on them. How to think about judgment, portfolios, and
+          hiring. These should still be roughly right in five years, and if they are
+          not, the mistake was mine rather than the calendar&rsquo;s.
+        </p>
+      </div>
+      <div class="tier">
+        <p class="eyebrow">Time-sensitive</p>
+        <p>
+          Anything naming a specific tool, price, or trend. Every one of these carries a
+          visible last-reviewed date and warns you when it has gone more than six months
+          without a check. Advice about tools rots, and I would rather tell you that than
+          let you find out by acting on it.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: 4.5rem 1rem;
+  }
+
+  .hero h1 {
+    max-width: 20ch;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+
+  .button {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.6rem 1.15rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .button:hover {
+    filter: brightness(1.1);
+  }
+
+  .tiers {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    margin-top: 1rem;
+  }
+
+  .tier p:last-child {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

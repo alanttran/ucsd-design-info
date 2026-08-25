@@ -1,0 +1,351 @@
+---
+import { href } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const siteName = 'UCSD Design → Work';
+const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+
+const nav = [
+  { label: 'Tracks', path: '/tracks' },
+  { label: 'AI', path: '/ai' },
+  { label: 'Questions', path: '/answers' },
+  { label: 'About', path: '/about' },
+];
+
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href={href('/')}>
+          UCSD Design <span aria-hidden="true">→</span> Work
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map((item) => {
+                const url = href(item.path);
+                const active = current === url || current.startsWith(url + '/');
+                return (
+                  <li>
+                    <a href={url} aria-current={active ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="disclaimer">
+          <strong>This is an independent site.</strong> It is not affiliated with,
+          reviewed by, or endorsed by UC San Diego or its Design department. Everything
+          here is one practitioner&rsquo;s opinion, written to be useful rather than
+          official. Course facts link to the public UCSD catalog; the judgments about
+          them are mine. If something here is wrong or out of date,
+          <a href="https://github.com/alanttran/ucsd-design-info/issues">tell me</a>
+          and I&rsquo;ll fix it.
+        </p>
+        <p class="colophon">
+          Written by Alan Tran &middot;
+          <a href="https://github.com/alanttran/ucsd-design-info">Source on GitHub</a>
+        </p>
+      </div>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #fdfcfa;
+        --surface: #ffffff;
+        --text: #1a1a1a;
+        --muted: #5c5a57;
+        --line: #e2ded8;
+        --accent: #1d4ed8;
+        --accent-soft: #eef2ff;
+        --warn-bg: #fef6e7;
+        --warn-line: #e5b567;
+        --warn-text: #7a4f10;
+        --radius: 10px;
+        --measure: 68ch;
+        --wrap: 60rem;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14151a;
+          --surface: #1b1d24;
+          --text: #ececee;
+          --muted: #a2a1ab;
+          --line: #2f313b;
+          --accent: #93b4ff;
+          --accent-soft: #1e2436;
+          --warn-bg: #2c2314;
+          --warn-line: #8a6420;
+          --warn-text: #f0c479;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--wrap);
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+      }
+
+      a {
+        color: var(--accent);
+        text-underline-offset: 2px;
+      }
+
+      a:focus-visible,
+      .skip:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+        z-index: 10;
+        background: var(--surface);
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+      }
+
+      /* ---- header ---- */
+
+      .site-header {
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        align-items: baseline;
+        justify-content: space-between;
+        padding-block: 1rem;
+      }
+
+      .wordmark {
+        font-weight: 650;
+        letter-spacing: -0.015em;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .site-header nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.95rem;
+      }
+
+      .site-header nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .site-header nav a:hover,
+      .site-header nav a[aria-current='page'] {
+        color: var(--text);
+        text-decoration: underline;
+      }
+
+      /* ---- typography ---- */
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      h1 {
+        font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.7rem);
+        margin-block: 0 0.5rem;
+      }
+
+      h2 {
+        font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.6rem);
+        margin-block: 2.5rem 0.75rem;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin-block: 1.75rem 0.5rem;
+      }
+
+      p,
+      ul,
+      ol {
+        max-width: var(--measure);
+      }
+
+      .lede {
+        font-size: 1.15rem;
+        color: var(--muted);
+        margin-block: 0 2rem;
+        max-width: var(--measure);
+      }
+
+      blockquote {
+        margin: 1.5rem 0;
+        padding: 0.25rem 0 0.25rem 1.15rem;
+        border-left: 3px solid var(--line);
+        color: var(--muted);
+        font-style: italic;
+        max-width: var(--measure);
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        background: var(--accent-soft);
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin-block: 2.5rem;
+      }
+
+      /* ---- shared components ---- */
+
+      .card-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        max-width: none;
+      }
+
+      .card {
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        text-decoration: none;
+        color: inherit;
+        height: 100%;
+      }
+
+      .card:hover {
+        border-color: var(--accent);
+      }
+
+      .card h3 {
+        margin-block: 0 0.35rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-size: 0.72rem;
+        font-weight: 650;
+        color: var(--muted);
+        margin-block: 0 0.5rem;
+      }
+
+      /* ---- footer ---- */
+
+      .site-footer {
+        margin-top: 5rem;
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        padding-block: 2rem 3rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .disclaimer {
+        max-width: var(--measure);
+      }
+
+      .disclaimer strong {
+        color: var(--text);
+      }
+
+      .colophon {
+        margin-bottom: 0;
+      }
+    </style>
+  </body>
+</html>

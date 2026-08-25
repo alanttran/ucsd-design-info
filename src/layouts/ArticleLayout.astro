@@ -1,0 +1,76 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  eyebrow?: string;
+  /** Workshop questions this page answers, shown verbatim so students recognize their own. */
+  questions?: string[];
+}
+
+const { title, summary, eyebrow, questions = [] } = Astro.props;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="wrap article">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+
+    <slot name="badge" />
+
+    {
+      questions.length > 0 && (
+        <aside class="asked" aria-label="Questions this page answers">
+          <p class="asked-title">You asked</p>
+          <ul>
+            {questions.map((q) => (
+              <li>{q}</li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    padding-top: 3rem;
+  }
+
+  .asked {
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.35rem;
+    margin-block: 2rem;
+    max-width: var(--measure);
+  }
+
+  .asked-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .asked ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  .asked li {
+    margin-block: 0.35rem;
+  }
+
+  .asked li + li {
+    margin-top: 0.5rem;
+  }
+</style>

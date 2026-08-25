@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/url';
+
+/*
+ * ALAN — THIS PAGE IS A STUB AND MUST BE WRITTEN BEFORE YOU PUBLISH.
+ *
+ * Two of the workshop questions land here and neither can be drafted for you:
+ *   1. How your perspective on design evolved and led you into design technology
+ *   2. How you actually apply AI at Illumina, with a real example
+ *
+ * The second one needs care — pick an example you can describe publicly without
+ * disclosing internal work. Check your employer's policy on speaking about tooling
+ * before you write it. A vague answer is better than a policy violation, and no
+ * answer is better than a vague one.
+ *
+ * The credibility of the entire site rests on this page. A student deciding whether
+ * to trust the career advice will come here first.
+ */
+---
+
+<BaseLayout
+  title="About"
+  description="Who wrote this site, why, and what to do with the opinions on it."
+>
+  <div class="wrap page">
+    <h1>About this site</h1>
+
+    <div class="todo" role="note">
+      <p><strong>Draft — not ready to publish.</strong></p>
+      <p>
+        This page still needs Alan&rsquo;s own words for two of the workshop questions:
+        how his perspective on design evolved into design technology work, and a real
+        example of applying AI at Illumina. Nobody else can write those.
+      </p>
+    </div>
+
+    <h2>Why this exists</h2>
+    <p>
+      I ran an AI-fluency workshop for UCSD design students and left with a page of
+      questions that deserved better than the fifteen minutes of Q&amp;A they got. Most
+      of them were not really about AI. They were about whether the degree these students
+      are in the middle of is going to be worth anything, and what to do in the meantime.
+    </p>
+    <p>
+      This site is my attempt at an honest answer. It is not a course, it is not
+      affiliated with the department, and it is not neutral — it is one practitioner
+      saying what he actually thinks, which is the thing that was missing.
+    </p>
+
+    <h2>How my background shaped this</h2>
+    <p class="placeholder">
+      <em>Alan to write.</em> The evolution from where you started to design technology
+      work, and what that path taught you that a straight-line design career would not
+      have.
+    </p>
+
+    <h2>How I actually use AI at work</h2>
+    <p class="placeholder">
+      <em>Alan to write.</em> One real example from a large research task and one from
+      ordinary day-to-day work. Students specifically asked for a concrete example rather
+      than a category — the specificity is the whole value here. Check what you are
+      permitted to describe publicly before writing.
+    </p>
+
+    <h2>How to read the advice here</h2>
+    <p>
+      Everything on this site is opinion, and opinion from one vantage point. I work in
+      biotech, at one company, in one role, in one job market. That shapes what I think
+      is important in ways I cannot fully see. Weigh it against other people who have
+      different vantage points, especially your professors, who know things about
+      teaching design that I do not.
+    </p>
+    <p>
+      Where I state a fact about a course or a requirement, it links to the public UCSD
+      catalog and you should check it — catalogs change, and I will not always notice.
+      Where I state a judgment, it is labeled as one.
+    </p>
+    <p>
+      If something here is wrong, out of date, or unfair,
+      <a href="https://github.com/alanttran/ucsd-design-info/issues">open an issue</a>
+      and I will fix it. That includes faculty. Especially faculty.
+    </p>
+
+    <h2>What is here so far</h2>
+    <ul>
+      <li><a href={href('/tracks')}>Three career tracks</a> and what each requires</li>
+      <li>
+        <a href={href('/answers')}>The workshop questions</a>, including the ones I have
+        not answered yet
+      </li>
+      <li><a href={href('/ai')}>Time-sensitive AI guidance</a>, dated and reviewed</li>
+    </ul>
+    <p>
+      Course-by-course mapping is next. It is the slowest part to do responsibly, so it
+      is coming last rather than first.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 3rem;
+  }
+
+  .todo {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    color: var(--warn-text);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-block: 1.5rem 2rem;
+    max-width: var(--measure);
+  }
+
+  .todo p {
+    margin-block: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .placeholder {
+    border-left: 3px solid var(--warn-line);
+    padding-left: 1rem;
+    color: var(--muted);
+  }
+</style>

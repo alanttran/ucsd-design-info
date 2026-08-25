@@ -1,0 +1,170 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { href } from '../../lib/url';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const tracks = await getCollection('tracks');
+  return tracks.map((track) => ({
+    params: { slug: track.id },
+    props: { track },
+  }));
+};
+
+interface Props {
+  track: CollectionEntry<'tracks'>;
+}
+
+const { track } = Astro.props;
+const { Content } = await render(track);
+const d = track.data;
+---
+
+<BaseLayout title={d.title} description={d.oneLiner}>
+  <article class="wrap page">
+    <p class="eyebrow">Career track</p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.oneLiner}</p>
+
+    {
+      d.alsoCalled.length > 0 && (
+        <p class="also">
+          <strong>Also posted as:</strong> {d.alsoCalled.join(' · ')}
+        </p>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <h2>What the job actually requires</h2>
+    <dl class="requires">
+      {
+        d.requires.map((r) => (
+          <div class="require">
+            <dt>{r.skill}</dt>
+            <dd>{r.why}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h2>Where the degree leaves you short</h2>
+    <p class="section-note">
+      Every one of these can be closed for free. None of them require a bootcamp.
+    </p>
+    <ol class="gaps">
+      {
+        d.gaps.map((g) => (
+          <li>
+            <p class="gap">{g.gap}</p>
+            <p class="close">
+              <strong>Close it:</strong> {g.close}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2>What your portfolio has to show</h2>
+    <ul class="portfolio">
+      {d.portfolio.map((p) => <li>{p}</li>)}
+    </ul>
+
+    <h2>Which courses feed this</h2>
+    {
+      d.courses.length > 0 ? (
+        <ul>
+          {d.courses.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      ) : (
+        <p class="pending">
+          Not written yet. Mapping specific DSGN courses onto this track is the next
+          piece of work on this site, and it is the part I want to get right rather than
+          fast — every claim will link to the public course catalog, and anything that is
+          my opinion will be labeled as my opinion.
+        </p>
+      )
+    }
+
+    <p class="back"><a href={href('/tracks')}>← All tracks</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 3rem;
+  }
+
+  .also {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: -1rem;
+  }
+
+  .section-note {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: -0.25rem;
+  }
+
+  .requires {
+    margin: 1rem 0 0;
+    max-width: var(--measure);
+  }
+
+  .require {
+    border-top: 1px solid var(--line);
+    padding-block: 1rem;
+  }
+
+  .requires dt {
+    font-weight: 650;
+    margin-bottom: 0.3rem;
+  }
+
+  .requires dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .gaps {
+    max-width: var(--measure);
+    padding-left: 1.25rem;
+  }
+
+  .gaps li {
+    margin-block: 1.25rem;
+  }
+
+  .gaps .gap {
+    margin: 0 0 0.35rem;
+    font-weight: 600;
+  }
+
+  .gaps .close {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .portfolio li {
+    margin-block: 0.6rem;
+  }
+
+  .pending {
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: var(--measure);
+  }
+
+  .back {
+    margin-top: 3rem;
+  }
+</style>

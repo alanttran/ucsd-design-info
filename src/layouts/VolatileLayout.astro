@@ -1,0 +1,72 @@
+---
+import ArticleLayout from './ArticleLayout.astro';
+import { formatReviewed, isStale, monthsSince, STALE_AFTER_MONTHS } from '../lib/url';
+
+interface Props {
+  title: string;
+  summary: string;
+  questions?: string[];
+  lastReviewed: Date;
+}
+
+const { title, summary, questions = [], lastReviewed } = Astro.props;
+
+const stale = isStale(lastReviewed);
+const age = monthsSince(lastReviewed);
+---
+
+<ArticleLayout
+  title={title}
+  summary={summary}
+  questions={questions}
+  eyebrow="Time-sensitive"
+>
+  <Fragment slot="badge">
+    <p class="reviewed">
+      Last reviewed <time datetime={lastReviewed.toISOString()}>
+        {formatReviewed(lastReviewed)}
+      </time>
+    </p>
+
+    {
+      stale && (
+        <div class="stale" role="note">
+          <p>
+            <strong>This page is {age} months old and hasn&rsquo;t been reviewed since.</strong>
+          </p>
+          <p>
+            Tool names, prices, and model capabilities move fast enough that anything
+            here older than {STALE_AFTER_MONTHS} months should be treated as a starting
+            point for your own search, not as current fact. The reasoning is probably
+            still sound. The specifics probably aren&rsquo;t.
+          </p>
+        </div>
+      )
+    }
+  </Fragment>
+
+  <slot />
+</ArticleLayout>
+
+<style>
+  .reviewed {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-block: -1rem 0;
+  }
+
+  .stale {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    color: var(--warn-text);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-block: 1.5rem;
+    max-width: var(--measure);
+  }
+
+  .stale p {
+    margin-block: 0.4rem;
+    font-size: 0.95rem;
+  }
+</style>

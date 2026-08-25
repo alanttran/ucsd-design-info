@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { href, formatReviewed, isStale } from '../../lib/url';
+
+const entries = (await getCollection('volatile')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="AI, with a date on it"
+  description="Time-sensitive guidance about AI tools and trends. Every page here carries a last-reviewed date, because this advice expires."
+>
+  <div class="wrap page">
+    <p class="eyebrow">Time-sensitive</p>
+    <h1>AI, with a date on it</h1>
+    <p class="lede">
+      Everything on this page names specific tools, prices, or trends, which means it
+      starts going wrong the day it is published. Each page carries a visible
+      last-reviewed date and tells you outright when it has gone stale. Read them as a
+      starting point for your own search, not as current fact.
+    </p>
+
+    <ul class="entry-list">
+      {
+        entries.map((entry) => {
+          const stale = isStale(entry.data.lastReviewed);
+          return (
+            <li>
+              <a class="card" href={href(`/ai/${entry.id}`)}>
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.summary}</p>
+                <p class="meta">
+                  Reviewed {formatReviewed(entry.data.lastReviewed)}
+                  {stale && <span class="flag">needs a review</span>}
+                </p>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <h2>Why this tier exists separately</h2>
+    <p>
+      A career site that says &ldquo;use this tool&rdquo; in text nobody has checked in
+      two years is worse than one that says nothing, because students act on it. Rather
+      than pretend I will keep everything current, I split the site: advice that ages
+      well lives
+      <a href={href('/')}>on the durable pages</a>, and advice that does not lives here,
+      dated and honest about it.
+    </p>
+    <p>
+      The build enforces this. A page in this section cannot ship without a review date
+      &mdash; it fails to compile. That is deliberate.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 3rem;
+  }
+
+  .entry-list {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    margin: 2rem 0 0;
+    list-style: none;
+    max-width: var(--measure);
+  }
+
+  .meta {
+    margin-top: 0.75rem !important;
+    font-size: 0.82rem !important;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .flag {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    color: var(--warn-text);
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    font-weight: 600;
+  }
+</style>
