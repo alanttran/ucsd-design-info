@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import VolatileLayout from '../../layouts/VolatileLayout.astro';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const entries = await getCollection('volatile');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+};
+
+interface Props {
+  entry: CollectionEntry<'volatile'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<VolatileLayout
+  title={entry.data.title}
+  summary={entry.data.summary}
+  questions={entry.data.questions}
+  lastReviewed={entry.data.lastReviewed}
+>
+  <Content />
+</VolatileLayout>

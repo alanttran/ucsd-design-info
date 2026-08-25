@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/url';
+---
+
+<BaseLayout title="Not found" description="That page does not exist.">
+  <div class="wrap page">
+    <h1>That page isn&rsquo;t here</h1>
+    <p class="lede">
+      Either it moved or it was never written. Both are plausible — this site is being
+      built in the open.
+    </p>
+    <p>
+      <a href={href('/')}>Start from the beginning</a>, or
+      <a href={href('/answers')}>look through the questions</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 4rem;
+  }
+</style>

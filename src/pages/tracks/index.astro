@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { href } from '../../lib/url';
+
+const tracks = (await getCollection('tracks')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Career tracks"
+  description="Three destinations a UCSD design degree can reach, what each actually requires, and where the curriculum leaves you short."
+>
+  <div class="wrap page">
+    <h1>Career tracks</h1>
+    <p class="lede">
+      Three destinations, not because there are only three, but because three that are
+      specific are worth more than eight that are generic. Pick the closest one; the
+      differences between them matter less than the fact that you are aiming at
+      something.
+    </p>
+
+    <ul class="track-list">
+      {
+        tracks.map((track) => (
+          <li>
+            <a class="card" href={href(`/tracks/${track.id}`)}>
+              <h3>{track.data.title}</h3>
+              <p>{track.data.oneLiner}</p>
+              {track.data.alsoCalled.length > 0 && (
+                <p class="also">Also posted as: {track.data.alsoCalled.join(', ')}</p>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>A caveat about titles</h2>
+    <p>
+      These titles are not stable across companies. The same work is called four
+      different things depending on who wrote the job description, and some places use
+      one of these titles for work that looks nothing like what is described here. Read
+      the responsibilities, not the header.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 3rem;
+  }
+
+  .track-list {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    margin: 2rem 0 0;
+    list-style: none;
+    max-width: var(--measure);
+  }
+
+  .also {
+    margin-top: 0.6rem !important;
+    font-size: 0.85rem !important;
+    color: var(--muted);
+  }
+</style>

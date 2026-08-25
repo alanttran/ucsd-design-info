@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { href } from '../../lib/url';
+import { questionThemes, questionCounts } from '../../data/questions';
+---
+
+<BaseLayout
+  title="What you asked"
+  description="Every question UCSD design students asked at the AI-fluency workshop, and where each one is answered."
+>
+  <div class="wrap page">
+    <h1>What you asked</h1>
+    <p class="lede">
+      These are the questions students handed me at the AI-fluency workshop, quoted as
+      they were written. {questionCounts.answered} of {questionCounts.total} are answered
+      so far. The rest are listed anyway — I would rather show you an incomplete list
+      than a tidy one that quietly drops the hard questions.
+    </p>
+
+    {
+      questionThemes.map((group) => (
+        <section class="theme">
+          <h2>{group.theme}</h2>
+          <ul class="questions">
+            {group.questions.map((item) => (
+              <li class={item.status}>
+                <p class="q">{item.q}</p>
+                {item.status === 'answered' && item.to ? (
+                  <p class="a">
+                    <a href={href(item.to)}>Read the answer →</a>
+                  </p>
+                ) : (
+                  <p class="a pending">Not yet written. {item.note}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <section class="ask">
+      <h2>Your question is not here</h2>
+      <p>
+        Then it should be. The whole reason this site exists is that a room full of
+        students asked better questions than I had prepared answers for.
+      </p>
+      <p>
+        <a href="https://github.com/alanttran/ucsd-design-info/issues/new"
+          >Ask it here</a
+        >, or grab me after the next talk.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 3rem;
+  }
+
+  .theme {
+    margin-top: 3rem;
+  }
+
+  .questions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .questions li {
+    border-top: 1px solid var(--line);
+    padding-block: 1.15rem;
+  }
+
+  .q {
+    margin: 0 0 0.4rem;
+  }
+
+  .questions li.planned .q {
+    color: var(--muted);
+  }
+
+  .a {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .a.pending {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .ask {
+    margin-top: 4rem;
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    max-width: var(--measure);
+  }
+
+  .ask h2 {
+    margin-top: 0;
+  }
+
+  .ask p:last-child {
+    margin-bottom: 0;
+  }
+</style>

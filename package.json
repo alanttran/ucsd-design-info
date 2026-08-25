@@ -1,0 +1,17 @@
+{
+  "name": "ucsd-design-info",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "astro": "^7.2.6",
+    "typescript": "^5.9.3"
+  }
+}
